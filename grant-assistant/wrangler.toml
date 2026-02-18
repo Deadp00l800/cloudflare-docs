@@ -1,0 +1,27 @@
+name = "grant-assistant"
+main = "src/index.ts"
+compatibility_date = "2024-10-14"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve the Worker directly (no static assets — UI is served inline)
+[placement]
+mode = "smart"
+
+# D1 Database binding — create with: wrangler d1 create grant-assistant-db
+[[d1_databases]]
+binding = "DB"
+database_name = "grant-assistant-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Workers AI binding
+[ai]
+binding = "AI"
+
+# KV for caching (optional)
+[[kv_namespaces]]
+binding = "GRANT_ASSISTANT_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[dev]
+port = 8787
+local_protocol = "http"
