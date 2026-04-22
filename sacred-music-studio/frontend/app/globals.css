@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-parchment-50 text-gray-900 font-serif;
+    overscroll-behavior: none;
+  }
+
+  /* Prevent double-tap zoom on iPad */
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-parchment-200 p-6;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-sacred-600 text-white font-sans font-medium
+           px-6 py-3 rounded-xl
+           active:scale-95 transition-transform
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-parchment-100 text-parchment-800 font-sans font-medium
+           px-6 py-3 rounded-xl border border-parchment-300
+           active:scale-95 transition-transform
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .stem-card {
+    @apply card flex flex-col gap-4;
+  }
+
+  .progress-track {
+    @apply h-2 bg-parchment-200 rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-sacred-500 rounded-full transition-all duration-500;
+  }
+}
