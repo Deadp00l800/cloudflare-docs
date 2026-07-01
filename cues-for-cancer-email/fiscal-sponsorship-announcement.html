@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big News from Cues for Cancer!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0d0d0d;
+      font-family: 'Lato', Arial, sans-serif;
+      color: #f5f0eb;
+    }
+
+    .email-wrapper {
+      max-width: 620px;
+      margin: 0 auto;
+      background-color: #111111;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #1a0a00 0%, #2e0d00 50%, #1a0a00 100%);
+      border-bottom: 3px solid #c9372c;
+      text-align: center;
+      padding: 40px 30px 30px;
+    }
+
+    .spotlight-icon {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 12px rgba(201,55,44,0.6));
+    }
+
+    .org-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f5c842;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .org-tagline {
+      font-size: 13px;
+      color: #c9a96e;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* ── CURTAIN REVEAL BAND ── */
+    .curtain-band {
+      background: #c9372c;
+      text-align: center;
+      padding: 14px 20px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff8f0;
+    }
+
+    /* ── BODY ── */
+    .body-section {
+      padding: 44px 44px 32px;
+    }
+
+    .headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #f5c842;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .sub-headline {
+      font-size: 15px;
+      color: #c9a96e;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #2e2e2e;
+      margin: 28px 0;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #e8e0d5;
+      margin-bottom: 18px;
+    }
+
+    .highlight {
+      color: #f5c842;
+      font-weight: 700;
+    }
+
+    .emphasis {
+      color: #e87f6e;
+      font-weight: 700;
+    }
+
+    /* ── ANNOUNCEMENT BOX ── */
+    .announcement-box {
+      background: linear-gradient(135deg, #1e0f00 0%, #2a1500 100%);
+      border-left: 4px solid #f5c842;
+      border-radius: 4px;
+      padding: 24px 28px;
+      margin: 28px 0;
+    }
+
+    .announcement-box p {
+      margin-bottom: 0;
+      font-size: 15px;
+      color: #f0e6d3;
+    }
+
+    .announcement-box .big-stat {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      color: #f5c842;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* ── WHAT THIS MEANS SECTION ── */
+    .what-section {
+      background: #181818;
+      border-radius: 6px;
+      padding: 28px 32px;
+      margin: 28px 0;
+    }
+
+    .what-section h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      color: #f5c842;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .check-list li {
+      font-size: 15px;
+      color: #e0d8cf;
+      line-height: 1.7;
+      padding: 6px 0 6px 28px;
+      position: relative;
+      border-bottom: 1px solid #222;
+    }
+
+    .check-list li:last-child {
+      border-bottom: none;
+    }
+
+    .check-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: #c9372c;
+      font-size: 12px;
+      top: 9px;
+    }
+
+    /* ── CTA BUTTON ── */
+    .cta-section {
+      text-align: center;
+      padding: 36px 44px;
+      background: linear-gradient(180deg, #111111 0%, #1a0800 100%);
+    }
+
+    .cta-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      color: #f5f0eb;
+      margin-bottom: 8px;
+    }
+
+    .cta-sub {
+      font-size: 14px;
+      color: #a09080;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .donate-btn {
+      display: inline-block;
+      background: #c9372c;
+      color: #fff8f0 !important;
+      text-decoration: none;
+      font-family: 'Lato', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 44px;
+      border-radius: 2px;
+      border: 2px solid #e05a50;
+      transition: background 0.2s;
+    }
+
+    .dollar-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #c9a96e;
+      font-style: italic;
+    }
+
+    /* ── FRACTURED ATLAS BADGE ── */
+    .fa-badge-section {
+      text-align: center;
+      padding: 20px 44px 32px;
+      border-top: 1px solid #1e1e1e;
+    }
+
+    .fa-badge-section p {
+      font-size: 12px;
+      color: #6e6056;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .fa-badge-section a {
+      display: inline-block;
+    }
+
+    .fa-badge-section img {
+      height: 44px;
+      width: auto;
+      opacity: 0.9;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1e1e1e;
+      padding: 28px 44px;
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 12px;
+      color: #4a4040;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    .footer a {
+      color: #7a6050;
+      text-decoration: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .body-section,
+      .cta-section,
+      .footer { padding-left: 24px; padding-right: 24px; }
+      .headline { font-size: 26px; }
+      .donate-btn { padding: 14px 28px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="spotlight-icon">🎭</span>
+    <div class="org-name">Cues for Cancer</div>
+    <div class="org-tagline">Inspiring Hope — Onstage &amp; Off</div>
+  </div>
+
+  <!-- CURTAIN BAND -->
+  <div class="curtain-band">
+    &nbsp;✦&nbsp;&nbsp; A Big Announcement &nbsp;&nbsp;✦&nbsp;
+  </div>
+
+  <!-- BODY -->
+  <div class="body-section">
+
+    <div class="headline">The Curtain Rises<br />on a New Chapter</div>
+    <div class="sub-headline">We have exciting news to share with our community.</div>
+
+    <p>
+      Dear Friend of Cues for Cancer,
+    </p>
+
+    <p>
+      We are thrilled to announce that <span class="highlight">Cues for Cancer has officially secured fiscal sponsorship through Fractured Atlas</span> — one of the nation's leading arts service organizations. This is a milestone we have been working toward, and it would not be possible without every one of you who has believed in our mission.
+    </p>
+
+    <!-- ANNOUNCEMENT BOX -->
+    <div class="announcement-box">
+      <span class="big-stat">What does this mean?</span>
+      <p>
+        As a fiscally sponsored project under Fractured Atlas, <strong>your donations to Cues for Cancer are now tax-deductible</strong>. Fractured Atlas is a 501(c)(3) nonprofit, and every gift you make through our campaign qualifies as a charitable contribution.
+      </p>
+    </div>
+
+    <p>
+      We built this organization from a simple belief: that the performing arts have a unique power to bring comfort, community, and hope to those affected by cancer. Every rehearsal, every performance, every moment of connection we create — it all starts with your support.
+    </p>
+
+    <hr class="divider" />
+
+    <!-- WHAT THIS MEANS LIST -->
+    <div class="what-section">
+      <h3>What Your Donation Makes Possible</h3>
+      <ul class="check-list">
+        <li>Operational costs that keep our programs running every single day</li>
+        <li>Programmatic expenses — productions, events, and community outreach</li>
+        <li>Resources for the artists and volunteers at the heart of our work</li>
+        <li>Growth into new communities affected by cancer</li>
+      </ul>
+    </div>
+
+    <p>
+      <span class="emphasis">Every single dollar</span> goes directly to our operational and programmatic costs. There is no bureaucratic overhead eating away at your generosity. When you give to Cues for Cancer, you give to the mission — nothing less.
+    </p>
+
+    <p>
+      We are building this from the ground up, and we need <em>you</em> with us. The stage is set. The lights are up. Will you help us raise the curtain?
+    </p>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-headline">Make Your Gift Today</div>
+    <div class="cta-sub">
+      Tax-deductible donations processed securely through Fractured Atlas.<br />
+      Every dollar goes to our operational &amp; programmatic costs.
+    </div>
+
+    <a
+      class="donate-btn"
+      href="https://fundraising.fracturedatlas.org/cues-for-cancer-inspiring-hope-onstage-and-off/campaigns/f7122e47-695c-4ef8-b201-ff157518231e"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Donate Now
+    </a>
+
+    <div class="dollar-note">
+      Secure · Tax-Deductible · 100% Goes to the Mission
+    </div>
+  </div>
+
+  <!-- FRACTURED ATLAS BADGE -->
+  <div class="fa-badge-section">
+    <p>Fiscally Sponsored By</p>
+    <a
+      href="https://fundraising.fracturedatlas.org/cues-for-cancer-inspiring-hope-onstage-and-off/campaigns/f7122e47-695c-4ef8-b201-ff157518231e"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        alt="Donate now through Fractured Atlas!"
+        src="https://fundraising.fracturedatlas.org/images/fundraiser-share-buttons/share-button--light--alpha.png"
+      />
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>
+      You are receiving this email because you subscribed to updates from<br />
+      <strong style="color:#6e5e50;">Cues for Cancer</strong>.
+    </p>
+    <p>
+      Donations are made to and administered by Fractured Atlas, a 501(c)(3) public charity.<br />
+      Contributions for the designated purposes of Cues for Cancer are tax-deductible to the extent permitted by law.
+    </p>
+    <p style="margin-top: 10px;">
+      <a href="#">Unsubscribe</a> &nbsp;·&nbsp; <a href="#">View in Browser</a>
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
